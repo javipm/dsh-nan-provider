@@ -92,6 +92,76 @@ if (typeof window !== 'undefined' && window.__ModuleLoader__ !== undefined) {
       const settingsLabel = { color: text.tertiary }
       const group = { display: 'flex', flexDirection: 'column', gap: 2, paddingTop: 12, borderTop: `0.5px solid ${text.separator}` }
 
+      // Composer chip and its click-open card (host pill and stats-card look).
+      const pillStyle = expanded => ({
+        boxSizing: 'border-box',
+        borderRadius: 'var(--dsw-radius-sm, 6px)',
+        maxWidth: '100%',
+        color: expanded ? 'var(--dsw-alias-label-secondary)' : 'var(--dsw-alias-label-tertiary)',
+        fontFamily: 'inherit',
+        fontSize: '12px',
+        fontWeight: 'var(--dsh-pill-font-weight, 400)',
+        fontVariantNumeric: 'tabular-nums',
+        lineHeight: '20px',
+        whiteSpace: 'nowrap',
+        background: expanded ? 'var(--dsw-alias-interactive-bg-hover)' : 'transparent',
+        border: 'none',
+        alignItems: 'center',
+        gap: 6,
+        padding: '1px 8px',
+        display: 'inline-flex',
+        cursor: 'pointer',
+      })
+
+      const panelStyle = {
+        position: 'absolute',
+        bottom: 'calc(100% + 8px)',
+        left: 0,
+        zIndex: 1100,
+        boxSizing: 'border-box',
+        width: 'max-content',
+        minWidth: 'min(300px, calc(100vw - 24px))',
+        maxWidth: 'min(440px, calc(100vw - 24px))',
+        borderRadius: 'var(--dsw-radius-lg, 12px)',
+        background: 'var(--dsw-specific-menu, #ffffff)',
+        backdropFilter: 'var(--dsw-menu-backdrop-filter)',
+        boxShadow: 'var(--dsw-elevation-prominent, 0 8px 24px rgba(0,0,0,0.12))',
+        color: 'var(--dsw-alias-label-secondary, #5c6270)',
+        border: 0,
+        padding: 16,
+        fontSize: 12,
+        lineHeight: '18px',
+        cursor: 'default',
+      }
+
+      const titleStyle = {
+        color: 'var(--dsw-alias-label-primary, #1c1f26)',
+        justifyContent: 'space-between',
+        gap: 16,
+        marginBottom: 8,
+        fontWeight: 500,
+        display: 'flex',
+      }
+
+      const detailsStyle = {
+        color: 'var(--dsw-alias-label-tertiary, #8b93a7)',
+        gridTemplateColumns: 'minmax(76px,auto) minmax(0,1fr)',
+        gap: '6px 16px',
+        margin: 0,
+        display: 'grid',
+      }
+
+      const valueStyle = {
+        color: 'var(--dsw-alias-label-secondary, #5c6270)',
+        fontVariantNumeric: 'tabular-nums',
+        textAlign: 'right',
+        margin: 0,
+        minWidth: 0,
+      }
+
+      const labelStyle = { margin: 0, minWidth: 0 }
+
+
       function NanUsageSection() {
         const [state, setState] = React.useState({ phase: 'loading' })
         const load = React.useCallback(async () => {
