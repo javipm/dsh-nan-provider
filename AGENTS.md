@@ -67,7 +67,9 @@ Flujo de datos:
   `false`. `false` significa “no razona”: no usarlo para modelos que razonan
   (p. ej. deepseek-v4-flash). Las modalidades solo admiten `text` e `image`.
 - **Escrituras idempotentes**: `/nan-setup` nunca borra el proveedor `openai`
-  ni los modelos que el usuario haya añadido.
+  ni los modelos que el usuario haya añadido. En los modelos que el catálogo
+  conoce, mandan los valores del catálogo (así una corrección llega con
+  actualizar + `/nan-setup`); los campos extra del usuario se conservan.
 - **Rutas**: siempre `os.homedir()` + `path.join()` + `DSH_HOME`; nada de rutas
   fijas de un SO.
 

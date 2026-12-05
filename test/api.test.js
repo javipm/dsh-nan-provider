@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
-import { fetchModels, fetchUsage, normalizeReport, resolveApiKey, usageWindow } from '../lib/api.js'
+import { fetchModels, fetchUsage, fetchWindowedUsage, normalizeReport, periodWindow, resolveApiKey, usageWindow } from '../lib/api.js'
 
 const payload = {
   object: 'usage.report',
@@ -206,4 +206,56 @@ test('fetchModels maps failures', async () => {
     ok: false,
     reason: 'invalid',
   })
+})
+
+test('periodWindow starts at the period start day and ignores finished periods', () => {
+  const now = new Date('2026-12-05T10:00:00Z')
+  const credits = { periodStart: '2026-11-26T09:30:00Z', periodEnd: '2026-12-26T09:30:00Z' }
+  assert.deepEqual(periodWindow(credits, now), { start: '2026-11-26', end: '2026-12-05', days: 10 })
+  assert.equal(periodWindow({ ...credits, periodEnd: '2026-12-01T00:00:00Z' }, now), undefined)
+  assert.equal(periodWindow({}, now), undefined)
+  assert.equal(periodWindow({ periodStart: '2026-01-01T00:00:00Z' }, now).days, 90)
+})
+
+test('fetchWindowedUsage discovers the period once, then queries it directly', async () => {
+  const now = () => new Date('2026-12-05T10:00:00Z')
+  const asked = []
+  const fetchImpl = async url => {
+    asked.push([url.searchParams.get('start_date'), url.searchParams.get('end_date')])
+    return new Response(JSON.stringify({
+      start_date: url.searchParams.get('start_date'),
+      end_date: url.searchParams.get('end_date'),
+      data: [],
+      totals: { total_tokens: 1, api_requests: 1, credits: 1, by_model: [] },
+      credits: { allowance: 14000, used: 2087.7, period_start: '2026-11-26T09:30:00Z', period_end: '2026-12-26T09:30:00Z' },
+    }), { status: 200 })
+  }
+  const memo = {}
+  const first = await fetchWindowedUsage({ apiKey: 'k', fetchImpl, memo, now })
+  assert.equal(first.report.windowKind, 'period')
+  assert.deepEqual(asked, [['2026-11-06', '2026-12-05'], ['2026-11-26', '2026-12-05']])
+  const second = await fetchWindowedUsage({ apiKey: 'k', fetchImpl, memo, now })
+  assert.equal(second.report.windowKind, 'period')
+  assert.deepEqual(asked.at(-1), ['2026-11-26', '2026-12-05'])
+  assert.equal(asked.length, 3)
+
+  const days = await fetchWindowedUsage({ apiKey: 'k', fetchImpl, mode: 'days', windowDays: 7, now })
+  assert.equal(days.report.windowKind, 'days')
+  assert.deepEqual(asked.at(-1), ['2026-11-29', '2026-12-05'])
+})
+
+test('fetchWindowedUsage falls back to the day window when the period query fails', async () => {
+  let calls = 0
+  const fetchImpl = async () => {
+    calls += 1
+    if (calls === 2) return new Response('nope', { status: 500 })
+    return new Response(JSON.stringify({
+      data: [],
+      totals: { by_model: [] },
+      credits: { allowance: 1, used: 0, period_start: '2026-11-26T00:00:00Z', period_end: '2026-12-26T00:00:00Z' },
+    }), { status: 200 })
+  }
+  const result = await fetchWindowedUsage({ apiKey: 'k', fetchImpl, now: () => new Date('2026-12-05T10:00:00Z') })
+  assert.equal(result.ok, true)
+  assert.equal(result.report.windowKind, 'days')
 })

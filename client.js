@@ -167,7 +167,7 @@ if (typeof window !== 'undefined' && window.__ModuleLoader__ !== undefined) {
             h(
               'div',
               { style: { ...settingsRow, fontWeight: 600, color: text.primary } },
-              h('span', null, `Last ${report.windowDays ?? 30} days`),
+              h('span', null, report.windowKind === 'period' ? 'This period' : `Last ${report.windowDays ?? 30} days`),
               h('span', { style: settingsValue }, `${tokens(report.totals?.totalTokens)} tokens`),
             ),
             h(
@@ -278,7 +278,7 @@ if (typeof window !== 'undefined' && window.__ModuleLoader__ !== undefined) {
                     detail('ratio', 'usado', `${number(credits.used)} / ${number(credits.allowance)}`),
                     detail('period', 'periodo', `${shortDate(credits.periodStart)} → ${shortDate(credits.periodEnd)}`),
                     detail('days', 'días restantes', leftDays === undefined ? '—' : `${leftDays}d`),
-                    detail('window', `últimos ${report.windowDays ?? 30} días`, `${tokens(report.totals?.totalTokens)} tok`),
+                    detail('window', report.windowKind === 'period' ? 'este periodo' : `últimos ${report.windowDays ?? 30} días`, `${tokens(report.totals?.totalTokens)} tok`),
                     detail('credits', 'créditos', number(report.totals?.credits)),
                     detail('requests', 'peticiones', number(report.totals?.apiRequests)),
                     report.allTime === undefined ? null : detail('all', 'histórico', `${tokens(report.allTime.totalTokens)} tok`),

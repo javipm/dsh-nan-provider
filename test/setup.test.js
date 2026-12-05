@@ -132,6 +132,14 @@ test('qwen4-max and hy4-flash ship with their documented limits', () => {
   assert.deepEqual(mergeModels(['qwen4-max', 'hy4-flash']).added, [])
 })
 
+test('mergeModels refreshes stored known models from the catalog', () => {
+  const stale = { ...NAN_MODELS.find(model => model.id === 'qwen3.8-max'), compat: { maxTokensField: 'max_tokens' }, note: 'mine' }
+  const { models } = mergeModels([], [stale])
+  const merged = models.find(model => model.id === 'qwen3.8-max')
+  assert.equal(merged.compat.maxTokensField, 'max_completion_tokens')
+  assert.equal(merged.note, 'mine')
+})
+
 test('mergeModels upgrades a stored placeholder once the catalog knows the id', () => {
   const stored = [NAN_MODELS[0], defaultModelProfile('qwen4-35b-a3b'), { ...defaultModelProfile('custom'), maxTokens: 8_192 }]
   const { models } = mergeModels(['qwen4-35b-a3b', 'custom'], stored)

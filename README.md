@@ -76,6 +76,28 @@ dsh-nan-provider version`): si reinstalas poco después de publicar, fija la
 versión explícita (`add dsh-nan-provider@latest`) para no dejar que un cache
 del registro resuelva una vieja.
 
+## Actualizar
+
+No se actualiza solo: el perfil guarda la versión exacta (`"dsh-nan-provider":
+"0.3.0"`), así que un `update` sin más no la mueve.
+
+- **TUI**:
+  ```bash
+  dsh plugin --profile dsh-tui add dsh-nan-provider@latest
+  ```
+  Después cierra la TUI y ábrela otra vez.
+- **Desktop**: Ajustes → Plugins → actualizar `dsh-nan-provider` (o quitarlo y
+  añadirlo de nuevo) y reinicia la app.
+
+Actualizar el plugin no toca los modelos que ya tienes guardados. Cuando una
+versión trae modelos nuevos o corrige límites, ejecuta **`/nan-setup`** en
+cualquiera de los dos perfiles: refresca la lista con el catálogo (en los
+modelos conocidos mandan los valores del catálogo) y el otro perfil la recoge
+de `~/.dsh/nan-provider.json` al arrancar.
+
+Comprueba qué versión tienes con `npm view dsh-nan-provider version` y
+`grep dsh-nan-provider ~/.dsh/profiles/dsh-tui/package.json`.
+
 ## Puesta en marcha (TUI + Desktop)
 
 El orden de instalación da igual (primero TUI, primero Desktop, o a la vez). Lo
@@ -185,7 +207,8 @@ Opcional; se ajusta en la fila `nan` de
 | `provider`             | `nan`                         | id de la ruta que se detecta y configura                |
 | `apiKeyEnv`            | `NAN_API_KEY`                 | ref de credencial que usa `/nan-setup` al crear la ruta |
 | `baseUrl`              | `https://api.nan.builders/v1` | base que usa `/nan-setup` al crear la ruta              |
-| `windowDays`           | `30`                          | ventana del desglose (1–90)                             |
+| `usageWindow`          | `period`                      | desglose del periodo de facturación actual; `days` usa `windowDays` |
+| `windowDays`           | `30`                          | ventana del desglose con `usageWindow: days` (1–90)     |
 | `autoRefreshSeconds`   | `60`                          | refresco con el panel visible (`0` lo apaga)            |
 | `lowCreditsPercent`    | `10`                          | umbral del badge `warning`/`error`                      |
 | `commandName`          | `usage`                       | nombre del comando de consumo                           |

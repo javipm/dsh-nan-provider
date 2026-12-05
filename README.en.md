@@ -74,6 +74,28 @@ In both cases make sure you end on the latest version (`npm view
 dsh-nan-provider version`): right after publishing, pin it explicitly
 (`add dsh-nan-provider@latest`) so a registry cache cannot resolve an old one.
 
+## Updating
+
+It does not update itself: the profile pins the exact version
+(`"dsh-nan-provider": "0.3.0"`), so a plain `update` does not move it.
+
+- **TUI**:
+  ```bash
+  dsh plugin --profile dsh-tui add dsh-nan-provider@latest
+  ```
+  Then close the TUI and open it again.
+- **Desktop**: Settings → Plugins → update `dsh-nan-provider` (or remove it and
+  add it again) and restart the app.
+
+Updating the plugin does not touch the models you already have saved. When a
+release brings new models or corrected limits, run **`/nan-setup`** in either
+profile: it refreshes the list from the catalog (catalog values win for known
+models) and the other profile picks it up from `~/.dsh/nan-provider.json` on
+start.
+
+Check your version with `npm view dsh-nan-provider version` and
+`grep dsh-nan-provider ~/.dsh/profiles/dsh-tui/package.json`.
+
 ## Getting started (TUI + Desktop)
 
 Install order does not matter (TUI first, Desktop first, or both). The only
@@ -180,7 +202,8 @@ Optional; set it on the `nan` row of
 | `provider`             | `nan`                         | route id detected and configured                         |
 | `apiKeyEnv`            | `NAN_API_KEY`                 | credential ref `/nan-setup` uses when creating the route |
 | `baseUrl`              | `https://api.nan.builders/v1` | base `/nan-setup` uses when creating the route           |
-| `windowDays`           | `30`                          | breakdown window (1–90)                                  |
+| `usageWindow`          | `period`                      | breakdown for the current billing period; `days` uses `windowDays` |
+| `windowDays`           | `30`                          | breakdown window with `usageWindow: days` (1–90)         |
 | `autoRefreshSeconds`   | `60`                          | refresh while visible (`0` = off)                        |
 | `lowCreditsPercent`    | `10`                          | `warning`/`error` badge threshold                        |
 | `commandName`          | `usage`                       | usage command name                                       |
