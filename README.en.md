@@ -96,6 +96,24 @@ start.
 Check your version with `npm view dsh-nan-provider version` and
 `grep dsh-nan-provider ~/.dsh/profiles/dsh-tui/package.json`.
 
+**If the version does not change**: pnpm holds back freshly published versions
+(`minimumReleaseAge`), and meanwhile `@latest` silently resolves to the previous
+one ("Lockfile is up to date"). Wait for that period to pass, or add the version
+to `minimumReleaseAgeExclude` in the profile's `pnpm-workspace.yaml` and ask for
+the exact version:
+
+```yaml
+minimumReleaseAgeExclude:
+  - dsh-nan-provider@0.3.2
+```
+
+```bash
+dsh plugin --profile dsh-tui add dsh-nan-provider@0.3.2
+```
+
+On Desktop the file is `~/.dsh/profiles/desktop/pnpm-workspace.yaml`; then
+update from Settings.
+
 ## Getting started (TUI + Desktop)
 
 Install order does not matter (TUI first, Desktop first, or both). The only

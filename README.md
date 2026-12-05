@@ -98,6 +98,24 @@ de `~/.dsh/nan-provider.json` al arrancar.
 Comprueba qué versión tienes con `npm view dsh-nan-provider version` y
 `grep dsh-nan-provider ~/.dsh/profiles/dsh-tui/package.json`.
 
+**Si no cambia de versión**: pnpm aplica una antigüedad mínima a las versiones
+recién publicadas (`minimumReleaseAge`) y, mientras tanto, `@latest` resuelve en
+silencio a la anterior ("Lockfile is up to date"). Espera a que pase ese plazo
+o añade la versión a `minimumReleaseAgeExclude` en el
+`pnpm-workspace.yaml` del perfil y pide la versión exacta:
+
+```yaml
+minimumReleaseAgeExclude:
+  - dsh-nan-provider@0.3.2
+```
+
+```bash
+dsh plugin --profile dsh-tui add dsh-nan-provider@0.3.2
+```
+
+En Desktop el fichero es `~/.dsh/profiles/desktop/pnpm-workspace.yaml`; después
+actualiza desde Ajustes.
+
 ## Puesta en marcha (TUI + Desktop)
 
 El orden de instalación da igual (primero TUI, primero Desktop, o a la vez). Lo
