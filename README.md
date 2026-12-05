@@ -63,13 +63,14 @@ O dentro de la propia TUI: `/plugin install dsh-nan-provider`.
 
 ### Desktop (DeepSeek Harness)
 
-1. Abre **Ajustes → Plugins → Add plugin**.
+1. Abre la página **Plugins** de la barra lateral principal (no está dentro de
+   Configuración; sale en inglés) → **Add plugin**.
 2. Escribe `dsh-nan-provider` y confirma.
 3. Reinicia la app cuando termine.
 
 El perfil `desktop` está gestionado por la app Electron: `dsh plugin --profile
 desktop` responde `profile "desktop" is managed exclusively by the Electron
-application`. Instálalo siempre desde Ajustes.
+application`. Instálalo siempre desde la página Plugins de la barra lateral.
 
 En los dos casos comprueba que quedas en la última versión (`npm view
 dsh-nan-provider version`): si reinstalas poco después de publicar, fija la
@@ -86,8 +87,10 @@ No se actualiza solo: el perfil guarda la versión exacta (`"dsh-nan-provider":
   dsh plugin --profile dsh-tui add dsh-nan-provider@latest
   ```
   Después cierra la TUI y ábrela otra vez.
-- **Desktop**: Ajustes → Plugins → actualizar `dsh-nan-provider` (o quitarlo y
-  añadirlo de nuevo) y reinicia la app.
+- **Desktop**: página **Plugins** de la barra lateral principal (no la de
+  Configuración) → **Refresh** → tarjeta `dsh-nan-provider` → apartado
+  **Versions** → **Update** (si dice que está al día, **Check again**). Reinicia
+  la app si lo pide.
 
 Actualizar el plugin no toca los modelos que ya tienes guardados. Cuando una
 versión trae modelos nuevos o corrige límites, ejecuta **`/nan-setup`** en
@@ -114,7 +117,7 @@ dsh plugin --profile dsh-tui add dsh-nan-provider@0.3.2
 ```
 
 En Desktop el fichero es `~/.dsh/profiles/desktop/pnpm-workspace.yaml`; después
-actualiza desde Ajustes.
+actualiza desde la página Plugins de la barra lateral.
 
 ## Puesta en marcha (TUI + Desktop)
 

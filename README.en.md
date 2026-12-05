@@ -62,13 +62,14 @@ Or from inside the TUI: `/plugin install dsh-nan-provider`.
 
 ### Desktop (DeepSeek Harness)
 
-1. Open **Settings → Plugins → Add plugin**.
+1. Open the **Plugins** page in the main sidebar (it is not inside Settings)
+   → **Add plugin**.
 2. Type `dsh-nan-provider` and confirm.
 3. Restart the app when it finishes.
 
 The `desktop` profile is owned by the Electron app: `dsh plugin --profile
 desktop` answers `profile "desktop" is managed exclusively by the Electron
-application`. Always install it from Settings.
+application`. Always install it from the sidebar's Plugins page.
 
 In both cases make sure you end on the latest version (`npm view
 dsh-nan-provider version`): right after publishing, pin it explicitly
@@ -84,8 +85,9 @@ It does not update itself: the profile pins the exact version
   dsh plugin --profile dsh-tui add dsh-nan-provider@latest
   ```
   Then close the TUI and open it again.
-- **Desktop**: Settings → Plugins → update `dsh-nan-provider` (or remove it and
-  add it again) and restart the app.
+- **Desktop**: the **Plugins** page in the main sidebar (not the one in
+  Settings) → **Refresh** → the `dsh-nan-provider` card → **Versions** →
+  **Update** (if it says up to date, **Check again**). Restart the app if asked.
 
 Updating the plugin does not touch the models you already have saved. When a
 release brings new models or corrected limits, run **`/nan-setup`** in either
@@ -112,7 +114,7 @@ dsh plugin --profile dsh-tui add dsh-nan-provider@0.3.2
 ```
 
 On Desktop the file is `~/.dsh/profiles/desktop/pnpm-workspace.yaml`; then
-update from Settings.
+update from the sidebar's Plugins page.
 
 ## Getting started (TUI + Desktop)
 
