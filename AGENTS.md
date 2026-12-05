@@ -8,7 +8,7 @@ arquitectura, las reglas que no se pueden romper, cómo probar y cómo publicar.
 Plugin de **DeepSeek Harness** para la suscripción **NaN** (nan.builders). Hace
 dos cosas:
 
-1. **Configurar**: `/nan-setup` crea o refresca el proveedor `nan` (11 modelos,
+1. **Configurar**: `/nan-setup` crea o refresca el proveedor `nan` (14 modelos,
    endpoint `api.nan.builders`, compat, retry), pide y guarda la clave como
    `NAN_API_KEY`, y deja `deepseek-v4-flash` como modelo por defecto.
 2. **Mostrar consumo**: `/nan-usage` (informe en texto) y, en la TUI, una pestaña

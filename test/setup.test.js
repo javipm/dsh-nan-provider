@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 
 import { NAN_MODELS } from '../lib/catalog.js'
-import { buildProviderProfile, describeNanSetup, isNonChatModel, mergeModels, runNanSetup } from '../lib/setup.js'
+import { buildProviderProfile, defaultModelProfile, describeNanSetup, isNonChatModel, mergeModels, runNanSetup } from '../lib/setup.js'
 
 function harness({
   providers = {},
@@ -103,6 +103,43 @@ test('mergeModels unions catalog + live ids and filters non-chat models', () => 
   assert.equal(isNonChatModel('qwen3.8-flash'), false)
 })
 
+test('qwen4-35b-a3b ships with its documented limits and an off switch', () => {
+  const qwen4 = NAN_MODELS.find(model => model.id === 'qwen4-35b-a3b')
+  assert.ok(qwen4)
+  assert.equal(qwen4.contextWindow, 262_144)
+  assert.equal(qwen4.maxTokens, 65_536)
+  assert.deepEqual(qwen4.input, ['text', 'image'])
+  assert.equal(qwen4.reasoningEfforts.off, 'none')
+  assert.ok(Object.keys(qwen4.reasoningEfforts).some(level => level !== 'off'))
+  assert.equal(qwen4.compat.maxTokensField, 'max_tokens')
+  // The live endpoint lists it: it is a known model, not a placeholder.
+  const { added } = mergeModels(['qwen4-35b-a3b'])
+  assert.deepEqual(added, [])
+})
+
+test('qwen4-max and hy4-flash ship with their documented limits', () => {
+  const byId = new Map(NAN_MODELS.map(model => [model.id, model]))
+  const qwen4Max = byId.get('qwen4-max')
+  assert.equal(qwen4Max.contextWindow, 1_000_000)
+  assert.equal(qwen4Max.maxTokens, 131_072)
+  assert.equal(qwen4Max.reasoningEfforts.off, 'none')
+  assert.equal(qwen4Max.reasoningEfforts.xhigh, 'xhigh')
+  const hy4Flash = byId.get('hy4-flash')
+  assert.equal(hy4Flash.contextWindow, 1_048_576)
+  assert.equal(hy4Flash.maxTokens, 65_536)
+  assert.equal(hy4Flash.reasoningEfforts.off, 'none')
+  assert.equal(byId.get('qwen3.8-max').compat.maxTokensField, 'max_completion_tokens')
+  assert.deepEqual(mergeModels(['qwen4-max', 'hy4-flash']).added, [])
+})
+
+test('mergeModels upgrades a stored placeholder once the catalog knows the id', () => {
+  const stored = [NAN_MODELS[0], defaultModelProfile('qwen4-35b-a3b'), { ...defaultModelProfile('custom'), maxTokens: 8_192 }]
+  const { models } = mergeModels(['qwen4-35b-a3b', 'custom'], stored)
+  assert.equal(models.find(model => model.id === 'qwen4-35b-a3b').contextWindow, 262_144)
+  // User-edited or still-unknown entries are left alone.
+  assert.equal(models.find(model => model.id === 'custom').maxTokens, 8_192)
+})
+
 test('setup creates the provider, stores the key and refreshes the models', async () => {
   const { ctx, state } = harness()
   const mergedConfig = { ...config }
@@ -186,7 +223,7 @@ test('setup retries once on a settings conflict', async () => {
 test('buildProviderProfile carries the whole catalog and retry policy', () => {
   const profile = buildProviderProfile(config)
   assert.equal(profile.api, 'openai-completions')
-  assert.equal(profile.models.length, 11)
+  assert.equal(profile.models.length, 14)
   assert.ok(profile.models.some(model => model.id === 'glm5.3'))
   assert.equal(profile.retryPolicy.maxRetries, 5)
 })

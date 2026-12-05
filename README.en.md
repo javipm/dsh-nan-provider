@@ -207,7 +207,7 @@ its clock.
 
 ```text
 lib/index.js        panel, /nan-usage, /nan-setup and footer (cordis inject)
-lib/catalog.js      canonical NaN provider profile (11 models)
+lib/catalog.js      canonical NaN provider profile (14 models)
 lib/provider.js     nan route detection (settings)
 lib/setup.js        /nan-setup: provider + key + default model
 lib/shared.js       shared file and cross-profile auto-sync
