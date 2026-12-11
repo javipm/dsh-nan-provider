@@ -231,7 +231,7 @@ test('setup retries once on a settings conflict', async () => {
 test('buildProviderProfile carries the whole catalog and retry policy', () => {
   const profile = buildProviderProfile(config)
   assert.equal(profile.api, 'openai-completions')
-  assert.equal(profile.models.length, 14)
+  assert.equal(profile.models.length, 18)
   assert.ok(profile.models.some(model => model.id === 'glm5.3'))
   assert.equal(profile.retryPolicy.maxRetries, 5)
 })

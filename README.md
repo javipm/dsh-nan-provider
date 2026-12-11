@@ -256,7 +256,7 @@ como reloj.
 
 ```text
 lib/index.js        panel, /nan-usage, /nan-setup y footer (cordis inject)
-lib/catalog.js      perfil canónico del proveedor NaN (14 modelos)
+lib/catalog.js      perfil canónico del proveedor NaN (18 modelos)
 lib/provider.js     detección de la ruta nan (settings)
 lib/setup.js        /nan-setup: provider + clave + modelo por defecto
 lib/shared.js       fichero compartido y auto-sync entre perfiles
